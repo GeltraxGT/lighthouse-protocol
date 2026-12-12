@@ -1,0 +1,117 @@
+{
+  "clear": {
+    "direct": {
+      "arrival_rate": 1.0,
+      "mean_fix_error": null,
+      "mean_path_length": 176.64849999999998,
+      "mean_ticks": 82.85,
+      "wreck_rate": 0.0
+    },
+    "lighthouse": {
+      "arrival_rate": 1.0,
+      "mean_fix_error": 0.3796548971889478,
+      "mean_path_length": 176.90335,
+      "mean_ticks": 97.3,
+      "wreck_rate": 0.0
+    },
+    "lighthouse_naive": {
+      "arrival_rate": 1.0,
+      "mean_fix_error": 0.36300894162053915,
+      "mean_path_length": 176.88995,
+      "mean_ticks": 97.3,
+      "wreck_rate": 0.0
+    }
+  },
+  "dense_fog": {
+    "direct": {
+      "arrival_rate": 0.0,
+      "mean_fix_error": null,
+      "mean_path_length": 56.4864,
+      "mean_ticks": null,
+      "wreck_rate": 1.0
+    },
+    "lighthouse": {
+      "arrival_rate": 0.45,
+      "mean_fix_error": 2.01038287341018,
+      "mean_path_length": 194.94025,
+      "mean_ticks": 116.55555555555556,
+      "wreck_rate": 0.3
+    },
+    "lighthouse_naive": {
+      "arrival_rate": 0.45,
+      "mean_fix_error": 2.01038287341018,
+      "mean_path_length": 194.94025,
+      "mean_ticks": 116.55555555555556,
+      "wreck_rate": 0.3
+    }
+  },
+  "false_lights": {
+    "direct": {
+      "arrival_rate": 0.7,
+      "mean_fix_error": null,
+      "mean_path_length": 169.432,
+      "mean_ticks": 85.35714285714286,
+      "wreck_rate": 0.3
+    },
+    "lighthouse": {
+      "arrival_rate": 0.95,
+      "mean_fix_error": 4.302379363685131,
+      "mean_path_length": 182.08765,
+      "mean_ticks": 101.36842105263158,
+      "wreck_rate": 0.05
+    },
+    "lighthouse_naive": {
+      "arrival_rate": 0.7,
+      "mean_fix_error": 5.904862802712313,
+      "mean_path_length": 239.05405000000002,
+      "mean_ticks": 103.07142857142857,
+      "wreck_rate": 0.2
+    }
+  },
+  "foggy": {
+    "direct": {
+      "arrival_rate": 0.7,
+      "mean_fix_error": null,
+      "mean_path_length": 169.432,
+      "mean_ticks": 85.35714285714286,
+      "wreck_rate": 0.3
+    },
+    "lighthouse": {
+      "arrival_rate": 1.0,
+      "mean_fix_error": 1.2692680402678023,
+      "mean_path_length": 177.2775,
+      "mean_ticks": 97.55,
+      "wreck_rate": 0.0
+    },
+    "lighthouse_naive": {
+      "arrival_rate": 1.0,
+      "mean_fix_error": 1.1984351338748014,
+      "mean_path_length": 177.2066,
+      "mean_ticks": 97.5,
+      "wreck_rate": 0.0
+    }
+  },
+  "keeper_rotation": {
+    "direct": {
+      "arrival_rate": 0.7,
+      "mean_fix_error": null,
+      "mean_path_length": 169.432,
+      "mean_ticks": 85.35714285714286,
+      "wreck_rate": 0.3
+    },
+    "lighthouse": {
+      "arrival_rate": 1.0,
+      "mean_fix_error": 1.2757363838239524,
+      "mean_path_length": 177.5831,
+      "mean_ticks": 97.65,
+      "wreck_rate": 0.0
+    },
+    "lighthouse_naive": {
+      "arrival_rate": 1.0,
+      "mean_fix_error": 1.234891622784247,
+      "mean_path_length": 177.60909999999998,
+      "mean_ticks": 97.65,
+      "wreck_rate": 0.0
+    }
+  }
+}
