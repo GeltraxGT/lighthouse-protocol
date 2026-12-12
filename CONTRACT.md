@@ -15,7 +15,7 @@ position to lure ships onto reefs.
 
 ## Slice A — core (clone lighthouse-protocol-a, branch slice-a-core)
 Files: `lighthouse/__init__.py`, `lighthouse/core.py`, `lighthouse/sim.py`,
-`tests/test_core.py`, `tests/test_sim.py`. Closes issue #1.
+`tests/test_core.py`, `tests/test_sim.py`. Closes issue #2.
 
 Required public API (exact names; Slice B depends on them):
 - `Beacon(id, x, y, range=60.0, period=12, phase=0.0, keeper_period=0, false_light=False, spoof_id=None)`
@@ -59,7 +59,7 @@ determinism same seed same result, benchmark shape.
 
 ## Slice B — SPEC + bench + CLI (clone -b, branch slice-b-spec-bench)
 Files: `SPEC.md`, `bench/benchmark.py`, `bin/lighthouse` (executable),
-`tests/test_cli.py`. Closes issue #2.
+`tests/test_cli.py`. Closes issue #3.
 - SPEC.md RFC-style, explicitly not IETF: beacon/keeper/beam model, fog
   attenuation, triangulation, false-light attack + robust rejection,
   keeper rotation/handover, safety (never trust single bearing), honest limits.
@@ -72,7 +72,7 @@ Files: `SPEC.md`, `bench/benchmark.py`, `bin/lighthouse` (executable),
 
 ## Slice C — demo (clone -c, branch slice-c-demo)
 Files: `web/index.html`, `web/lighthouse.js`, `web/style.css` (or inline),
-root `index.html` redirect, `tests/test_demo.py`. Closes issue #3.
+root `index.html` redirect, `tests/test_demo.py`. Closes issue #4.
 - Self-contained, zero external resources. Canvas: sea, reefs, harbour,
   beacons with rotating beams, fog overlay, ships navigating (direct vs
   lighthouse toggle), false-light toggle, fog slider, counters in words
