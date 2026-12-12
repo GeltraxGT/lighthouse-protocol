@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Lighthouse Protocol CLI: `bin/lighthouse demo|bench`.
+
+Exit codes: 0 success, 2 usage error or simulation core absent,
+1 runtime error. If the core (`lighthouse.sim`, Slice A) is absent this
+CLI refuses with exit 2 and never fabricates results (see SPEC.md §11).
+"""
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+USAGE = """usage: bin/lighthouse <command>
+
+commands:
+  demo    run a few episodes and print each outcome in words
+  bench   run the full benchmark, write bench/results.json, print a table
+
+exit codes: 0 success, 2 usage error or core absent, 1 runtime error"""
+
+
+class CoreAbsent(Exception):
+    pass
+
+
+def load_sim():
+    """Import lighthouse.sim, raising CoreAbsent if the core is not here."""
+    try:
+        spec = importlib.util.find_spec("lighthouse.sim")
+    except (ImportError, ValueError):
+        spec = None
+    if spec is None:
+        raise CoreAbsent(
+            "simulation core absent: lighthouse.sim not found "
+            "(Slice A core is not in this checkout). "
+            "Refusing to fabricate results."
+        )
+    from lighthouse import sim
+
+    return sim
+
+
+def _fmt(value, digits=2):
+    if value is None:
+        return "n/a"
+    if isinstance(value, float):
+        return f"{value:.{digits}f}"
+    return str(value)
+
+
+def run_demo(sim):
+    print("Lighthouse Protocol demo")
+    print(
+        "Three ships cross the same foggy sea (fog 0.45, two false lights, "
+        "keepers rotating, seed 42). Only their guidance differs."
+    )
+    descriptions = {
+        "direct": "direct (no guidance, straight line, unknown current)",
+        "lighthouse": "lighthouse (robust triangulated fixes)",
+        "lighthouse_naive": "lighthouse_naive (fixes without false-light rejection)",
+    }
+    for strategy in ("direct", "lighthouse", "lighthouse_naive"):
+        result = sim.run_episode(
+            strategy, seed=42, fog=0.45, false_lights=2, keeper_rotation=True
+        )
+        if result["arrived"]:
+            outcome = "arrived at the harbour"
+        elif result["wrecked"]:
+            outcome = "wrecked on a reef"
+        else:
+            outcome = "did not arrive before the tick limit"
+        print(
+            f"- {descriptions[strategy]}: {outcome} "
+            f"after {result['ticks']} ticks, "
+            f"path length {_fmt(result['path_length'], 1)}, "
+            f"{result['fixes']} fixes, "
+            f"mean fix error {_fmt(result['mean_fix_error'])}."
+        )
+    return 0
+
+
+def format_table(results):
+    lines = [
+        f"{'scenario':<18} {'strategy':<18} {'arrive':>7} {'wreck':>7} "
+        f"{'ticks':>8} {'path':>8} {'fix err':>8}"
+    ]
+    for scenario, strategies in results.items():
+        for strategy, agg in strategies.items():
+            lines.append(
+                f"{scenario:<18} {strategy:<18} "
+                f"{_fmt(agg.get('arrival_rate')):>7} "
+                f"{_fmt(agg.get('wreck_rate')):>7} "
+                f"{_fmt(agg.get('mean_ticks'), 1):>8} "
+                f"{_fmt(agg.get('mean_path_length'), 1):>8} "
+                f"{_fmt(agg.get('mean_fix_error')):>8}"
+            )
+    return "\n".join(lines)
+
+
+def run_bench(sim):
+    results = sim.benchmark()
+    if not isinstance(results, dict) or not results:
+        raise RuntimeError("benchmark() returned no results")
+    out = ROOT / "bench" / "results.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(results, indent=2, sort_keys=True) + "\n")
+    print(format_table(results))
+    print(f"\nWrote {out.relative_to(ROOT)}")
+    return 0
+
+
+def main(argv):
+    if len(argv) == 2 and argv[1] in ("-h", "--help", "help"):
+        print(USAGE)
+        return 0
+    if len(argv) != 2 or argv[1] not in ("demo", "bench"):
+        print(USAGE, file=sys.stderr)
+        return 2
+    try:
+        sim = load_sim()
+    except CoreAbsent as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    try:
+        if argv[1] == "demo":
+            return run_demo(sim)
+        return run_bench(sim)
+    except Exception as exc:  # runtime error: report, exit 1
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
