@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lighthouse Protocol — beacons, fog and false lights</title>
+<meta name="description" content="In-browser simulation of the Lighthouse Protocol: sweeping beacons guide ships through fog and past reefs, while false lights try to lure them aground.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <p class="eyebrow">Crazy slate 6 · GeltraxGT</p>
+  <h1>Lighthouse Protocol</h1>
+  <p class="lede">Beacons guide lost ships through fog. A ship only learns where it
+  really is when a beam sweeps across it — between fixes, an unseen current pushes
+  it off course. False lights spoof a charted beacon from the wrong place.</p>
+  <p class="honest"><strong>Honest label:</strong> this is an in-browser simulation.
+  It mirrors the protocol rules qualitatively; it is not a navigation system and
+  its numbers are not the benchmark.</p>
+</header>
+
+<main>
+  <section class="stage" aria-label="Simulation">
+    <div id="loading" class="loading" role="status">Loading simulation…</div>
+    <canvas id="sea" width="960" height="540" tabindex="0"
+      aria-label="Canvas map of the sea: three labelled beacons with rotating beams, three labelled reefs, a harbour on the right, and ships sailing from the left. Use the controls below; counters and status are given in words."></canvas>
+    <noscript><p class="noscript">This demo needs JavaScript to run the in-browser simulation.</p></noscript>
+  </section>
+
+  <section class="panel" aria-label="Controls and counters">
+    <div class="controls">
+      <fieldset>
+        <legend>Navigation strategy (new ships)</legend>
+        <button type="button" id="btn-direct" aria-pressed="false">Direct</button>
+        <button type="button" id="btn-lighthouse" aria-pressed="true">Lighthouse</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>False light</legend>
+        <button type="button" id="btn-false" aria-pressed="false">False light: off</button>
+      </fieldset>
+
+      <fieldset>
+        <legend><label for="fog">Fog density</label></legend>
+        <input type="range" id="fog" min="0" max="100" step="1" value="45"
+               aria-describedby="fog-value">
+        <span id="fog-value">45% — foggy</span>
+      </fieldset>
+
+      <fieldset>
+        <legend>Simulation</legend>
+        <button type="button" id="btn-launch">Launch ship</button>
+        <button type="button" id="btn-pause" aria-pressed="false">Pause</button>
+        <button type="button" id="btn-reset">Reset counters</button>
+      </fieldset>
+    </div>
+
+    <p id="counters" class="counters" aria-live="polite">
+      Arrived: 0 ships · Wrecked: 0 ships · At sea: 0 ships
+    </p>
+    <p id="breakdown" class="breakdown">
+      Direct — arrived 0, wrecked 0. Lighthouse — arrived 0, wrecked 0.
+    </p>
+    <p id="status" class="status" role="status" aria-live="polite">
+      Status: waiting for the first ship to launch.
+    </p>
+
+    <details class="how">
+      <summary>How to read this map, and keyboard controls</summary>
+      <ul>
+        <li><strong>Beacons A, B, C</strong> sweep warm beams. A lighthouse ship gets a
+          position fix only while a beam points at it and fog has not eaten the range.</li>
+        <li><strong>The dashed cross</strong> is where a ship <em>believes</em> it is.
+          The gap between cross and hull is dead-reckoning error from the current.</li>
+        <li><strong>Reefs 1–3</strong> wreck any hull that touches them. The
+          <strong>harbour</strong> is on the right edge.</li>
+        <li><strong>Direct</strong> ships steer straight for the harbour and never
+          learn about the current, so they drift onto reefs.</li>
+        <li><strong>Lighthouse</strong> ships correct on each fix and steer via safe
+          waypoints around charted reefs. In dense fog fixes are rarer and noisier.</li>
+        <li><strong>False light</strong> (marked with an ✕) spoofs Beacon B (the southern beacon) from north of Reef 3. A fix from it shifts the ship's believed position — unless
+          a recent true fix lets the ship reject it as inconsistent.</li>
+      </ul>
+      <p>Keyboard: <kbd>D</kbd> direct, <kbd>L</kbd> lighthouse, <kbd>F</kbd> false
+      light, <kbd>N</kbd> launch ship, <kbd>P</kbd> pause or resume,
+      <kbd>R</kbd> reset counters. The fog slider works with arrow keys when focused.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p>Lighthouse Protocol — a simulation of beacon-guided routing, keeper rotation,
+  fog attenuation and false-light rejection. Model only; never navigate by it.</p>
+</footer>
+
+<script src="lighthouse.js"></script>
+</body>
+</html>
